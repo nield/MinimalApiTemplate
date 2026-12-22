@@ -1,6 +1,4 @@
-﻿using Ardalis.GuardClauses;
-
-namespace MinimalApiTemplate.Application.Common.Models;
+﻿namespace MinimalApiTemplate.Application.Common.Models;
 
 public class PaginatedList<T>
 {
@@ -12,10 +10,14 @@ public class PaginatedList<T>
 
     public PaginatedList(IList<T> items, int count, int pageNumber, int pageSize)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageNumber);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageSize);
+        
         Items = items;
-        TotalCount = Guard.Against.Negative(count);
-        PageNumber = Guard.Against.NegativeOrZero(pageNumber);
-        PageSize = Guard.Against.NegativeOrZero(pageSize);
+        TotalCount = count;
+        PageNumber = pageNumber;
+        PageSize = pageSize;
         TotalPages = (int)Math.Ceiling(count / (double)pageSize);
     }
 

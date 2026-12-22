@@ -19,7 +19,7 @@ public class PaginatedListTests
     [InlineData(-2)]
     public void Given_InvalidPageNumber_When_ClassIsInitialized_Then_ExceptionIsThrown(int pageNumber)
     {
-        var sut = Assert.Throws<ArgumentException>(() => new PaginatedList<SampleTestModel>(
+        var sut = Assert.Throws<ArgumentOutOfRangeException>(() => new PaginatedList<SampleTestModel>(
                                                             _items, 1, pageNumber, 1));
 
         sut.ParamName.Should().Be("pageNumber");
@@ -30,7 +30,7 @@ public class PaginatedListTests
     [InlineData(-2)]
     public void Given_InvalidPageSize_When_ClassIsInitialized_Then_ExceptionIsThrown(int pageSize)
     {
-        var sut = Assert.Throws<ArgumentException>(() => new PaginatedList<SampleTestModel>(
+        var sut = Assert.Throws<ArgumentOutOfRangeException>(() => new PaginatedList<SampleTestModel>(
                                                             _items, 1, 1, pageSize));
 
         sut.ParamName.Should().Be("pageSize");
@@ -39,7 +39,7 @@ public class PaginatedListTests
     [Fact]
     public void Given_NegativeCount_When_ClassIsInitialized_Then_ExceptionIsThrown()
     {
-        var sut = Assert.Throws<ArgumentException>(() => new PaginatedList<SampleTestModel>(
+        var sut = Assert.Throws<ArgumentOutOfRangeException>(() => new PaginatedList<SampleTestModel>(
                                                             _items, -1, 1, 1));
 
         sut.ParamName.Should().Be("count");
