@@ -33,7 +33,7 @@ var keycloak = builder.AddKeycloak("Keycloak", 8930, keycloakUsername, keycloakP
     .WithRealmImport("../../scripts/keycloak/")
     .WithLifetime(ContainerLifetime.Persistent);
 
-var api = builder.AddProject<Projects.MinimalApiTemplate_Api>("minimalapitemplate-api")    
+var api = builder.AddDotnetProject("minimalapitemplate-api", "../MinimalApiTemplate.Api/MinimalApiTemplate.Api.csproj")    
     .WithReference(database)
     .WaitFor(database)
     .WithReference(rabbit)
@@ -62,7 +62,7 @@ var api = builder.AddProject<Projects.MinimalApiTemplate_Api>("minimalapitemplat
         });
     });
 
-builder.AddProject<Projects.MinimalApiTemplate_Worker>("minimalapitemplate-worker")
+builder.AddDotnetProject("minimalapitemplate-worker", "../MinimalApiTemplate.Worker/MinimalApiTemplate.Worker.csproj")
     .WithReference(database)
     .WaitFor(database)
     .WithReference(rabbit)
