@@ -127,7 +127,7 @@ services:
       - shared-network
 
   minimalapitemplate.keycloak:
-    image: quay.io/keycloak/keycloak:26.1
+    image: quay.io/keycloak/keycloak:26.8
     container_name: minimalapitemplate.keycloak
     command: start-dev --log-level=INFO --features=preview
     environment:
